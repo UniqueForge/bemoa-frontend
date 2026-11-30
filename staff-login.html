@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login | BEMOA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="BEMOA home">
+            <span class="brand-mark">B</span>
+            <span>BEMOA<small>Benue Motorcycle Association</small></span>
+        </a>
+        <a class="back-link" href="index.html">← Back to home</a>
+    </header>
+
+    <main class="staff-login-page">
+        <section class="login-card">
+            <div class="login-mark">B</div>
+            <p class="eyebrow">AUTHORIZED PERSONNEL</p>
+            <h1>Staff sign in</h1>
+            <p class="login-description">
+                Sign in to access BEMOA's authorized management tools.
+            </p>
+
+            <form id="staffLoginForm">
+                <label for="staffEmail">Email address</label>
+                <input type="email" id="staffEmail" name="email" placeholder="Enter your staff email" autocomplete="username" required>
+
+                <label for="staffPassword">Password</label>
+                <input type="password" id="staffPassword" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                <button class="button button-primary login-submit" type="submit">
+                    Sign in
+                </button>
+            </form>
+
+            <p class="login-notice" id="loginNotice" role="status" hidden></p>
+
+            <p class="login-help">
+                Passenger? <a href="verify.html">Verify a vehicle here</a>.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="index.html">BEMOA</a>
+        <p>Benue Motorcycle Association</p>
+        <p>© <span id="currentYear"></span> BEMOA. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

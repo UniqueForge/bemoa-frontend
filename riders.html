@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riders & Assignments | BEMOA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <a href="dashboard.html" class="sidebar-brand">BEMOA</a>
+            <p class="sidebar-label">ASSOCIATION PORTAL</p>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Overview</a>
+                <a href="members.html">Members</a>
+                <a href="vehicles.html">Vehicles</a>
+                <a href="riders.html" class="active">Riders & Assignments</a>
+                <a href="parks.html">Parks & Branches</a>
+                <a href="verify.html">Verify a Vehicle</a>
+                <a href="reports.html">Reports</a>
+            </nav>
+
+            <a href="staff-login.html" class="sidebar-signout">Sign out</a>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <button id="dashboardMenuToggle" class="dashboard-menu-toggle"
+                        aria-label="Open menu" aria-expanded="false">☰</button>
+                <div>
+                    <p class="topbar-eyebrow">ASSOCIATION PORTAL</p>
+                    <h1>Riders & Assignments</h1>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+                <div class="page-intro">
+                    <h2>Manage rider assignments</h2>
+                    <p>Record which rider is assigned to a vehicle and the rider’s work shift. This prototype does not save records to the database.</p>
+                </div>
+
+                <div class="rider-page-grid">
+                    <section class="dashboard-card rider-form-card">
+                        <h2>Assign a rider</h2>
+
+                        <form id="riderAssignmentForm">
+                            <label for="assignmentRider">Rider's name</label>
+                            <input type="text" id="assignmentRider" required>
+
+                            <label for="assignmentPhone">Rider's phone number</label>
+                            <input type="tel" id="assignmentPhone" required>
+
+                            <label for="assignmentPlate">Vehicle plate number</label>
+                            <input type="text" id="assignmentPlate" placeholder="Enter registered plate" required>
+
+                            <label for="assignmentShift">Work shift</label>
+                            <select id="assignmentShift" required>
+                                <option value="">Select a shift</option>
+                                <option value="Morning">Morning</option>
+                                <option value="Afternoon">Afternoon</option>
+                                <option value="Evening">Evening</option>
+                                <option value="Full day">Full day</option>
+                            </select>
+
+                            <label for="assignmentPark">Park / branch</label>
+                            <input type="text" id="assignmentPark" placeholder="Enter park or branch">
+
+                            <label for="assignmentStatus">Assignment status</label>
+                            <select id="assignmentStatus" required>
+                                <option value="Active">Active</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Ended">Ended</option>
+                            </select>
+
+                            <button type="submit" class="primary-button">Add assignment</button>
+                            <p id="riderFormMessage" class="form-message" aria-live="polite"></p>
+                        </form>
+                    </section>
+
+                    <section class="dashboard-card rider-records-card">
+                        <div class="section-heading">
+                            <div>
+                                <h2>Rider assignments</h2>
+                                <p><span id="riderAssignmentCount">2</span> sample records</p>
+                            </div>
+                            <input type="search" id="riderAssignmentSearch"
+                                   placeholder="Search assignments...">
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Rider</th>
+                                        <th>Phone</th>
+                                        <th>Plate number</th>
+                                        <th>Shift</th>
+                                        <th>Park / branch</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="riderAssignmentTableBody">
+                                    <tr>
+                                        <td>Sample Rider One</td>
+                                        <td>08000000001</td>
+                                        <td>ABC-123-XY</td>
+                                        <td>Morning</td>
+                                        <td>Sample Park</td>
+                                        <td>Sample</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sample Rider Two</td>
+                                        <td>08000000002</td>
+                                        <td>ABC-123-XY</td>
+                                        <td>Afternoon</td>
+                                        <td>Sample Park</td>
+                                        <td>Sample</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="prototype-note">
+                            These are demonstration records only. A real assignment must be checked against registered riders and vehicles in the connected system.
+                        </p>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

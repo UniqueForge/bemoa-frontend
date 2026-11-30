@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parks & Branches | BEMOA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <a href="dashboard.html" class="sidebar-brand">BEMOA</a>
+            <p class="sidebar-label">ASSOCIATION PORTAL</p>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Overview</a>
+                <a href="members.html">Members</a>
+                <a href="vehicles.html">Vehicles</a>
+                <a href="riders.html">Riders & Assignments</a>
+                <a href="parks.html" class="active">Parks & Branches</a>
+                <a href="verify.html">Verify a Vehicle</a>
+                <a href="reports.html">Reports</a>
+            </nav>
+
+            <a href="staff-login.html" class="sidebar-signout">Sign out</a>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <button id="dashboardMenuToggle" class="dashboard-menu-toggle"
+                        aria-label="Open menu" aria-expanded="false">☰</button>
+                <div>
+                    <p class="topbar-eyebrow">ASSOCIATION PORTAL</p>
+                    <h1>Parks & Branches</h1>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+                <div class="page-intro">
+                    <h2>Manage association locations</h2>
+                    <p>Record association branches and their operating parks. These demonstration records are not saved to the database.</p>
+                </div>
+
+                <div class="park-page-grid">
+                    <section class="dashboard-card park-form-card">
+                        <h2>Add a park or branch</h2>
+
+                        <form id="parkForm">
+                            <label for="parkName">Park / branch name</label>
+                            <input type="text" id="parkName" required>
+
+                            <label for="parkType">Location type</label>
+                            <select id="parkType" required>
+                                <option value="">Select location type</option>
+                                <option value="Branch">Branch</option>
+                                <option value="Park">Park</option>
+                            </select>
+
+                            <label for="parkAddress">Address / area</label>
+                            <input type="text" id="parkAddress" required>
+
+                            <label for="parkContact">Contact phone</label>
+                            <input type="tel" id="parkContact">
+
+                            <label for="parkStatus">Status</label>
+                            <select id="parkStatus" required>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+
+                            <button type="submit" class="primary-button">Add location record</button>
+                            <p id="parkFormMessage" class="form-message" aria-live="polite"></p>
+                        </form>
+                    </section>
+
+                    <section class="dashboard-card park-records-card">
+                        <div class="section-heading">
+                            <div>
+                                <h2>Location records</h2>
+                                <p><span id="parkCount">2</span> sample records</p>
+                            </div>
+                            <input type="search" id="parkSearch" placeholder="Search locations...">
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Type</th>
+                                        <th>Address / area</th>
+                                        <th>Contact</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="parkTableBody">
+                                    <tr>
+                                        <td>Sample Main Branch</td>
+                                        <td>Branch</td>
+                                        <td>Sample Area</td>
+                                        <td>08000000001</td>
+                                        <td>Sample</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sample Central Park</td>
+                                        <td>Park</td>
+                                        <td>Sample Junction</td>
+                                        <td>08000000002</td>
+                                        <td>Sample</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="prototype-note">
+                            The entries above are examples only. Real branches and parks must be confirmed by authorized association staff.
+                        </p>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

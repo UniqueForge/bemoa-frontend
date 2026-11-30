@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify a Vehicle | BEMOA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="BEMOA home">
+            <span class="brand-mark">B</span>
+            <span>BEMOA <small>Benue Motorcycle Association</small></span>
+        </a>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="index.html#how-it-works">How it works</a>
+            <a href="index.html#about">About BEMOA</a>
+            <a class="nav-login" href="staff-login.html">Staff login</a>
+
+        </nav>
+
+        <button class="menu-toggle" id="menuToggle" 
+        aria-label="Toggle Navigation" aria-expanded="false">☰</button>
+    </header>
+
+    <main class="verification-page">
+        <a class="back-link" href="index.html">← Back to home</a>
+
+        <section class="verification-heading">
+            <p class="eyebrow">PASSENGER SAFETY</p>
+            <h1>Verify a vehicle</h1>
+            <p>
+                Check the vehicle's BEMOA registration details before begining your trip.
+            </p>
+        
+        </section>
+        <section class="verfication-card">
+            <div class="verification-tabs" role="tablist" aria-label="Verification method">
+                <button class="verification-tab active" id="plateTab" type="button" role="tab" aria-selected="true">
+                    Plate number
+                </button>
+                <button class="verfication-tab" id="qrTab" type="button" role="tab" aria-selected="false">
+                    QR code
+                </button>
+            </div>
+
+            <form id="plateform">
+                <label for="plateNumber">Vehicle platenumber</label>
+                <input type="text" 
+                id="plateNumber" 
+                name="plateNumber" 
+                placeholder="Example: ABC 123 XY" 
+                autocomplete="off" maxlength="20" required>
+
+                <p class="field-help">Enter the plate number as displayed on the vehicle.</p>
+                <button class="button button-primary verification-submit" type="submit">
+                    Check vehicle
+                </button>
+            </form>
+
+            <form id="qrForm" hidden>
+                <label for="qrValue">QR code value</label>
+                <input type="text" id="qrValue" name="qrValue"
+                placeholder="Enter or paste the QR code value"
+                autocomplete="off" required>
+                <p class="field-help">Camera scanning will be added when we connect the verification system.</p>
+                <button class="button button-primary verification-submit" type="submit">
+                    Check QR code
+
+                </button>
+            </form>
+
+            <div class="verification-message" id="verificationMessage" role="status" aria-live="polite" hidden></div>
+            <div class="verification-reminder">
+                <strong>Remember:</strong>
+                A vehicle check is only one safety step. Confirm that the vehicle and rider match the details shown by the official result.
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <a href="index.html">BEMOA</a>
+        <p>Benue Motorcycle Association</p>
+        <p>@<span id="currentYear"></span> All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

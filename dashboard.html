@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard | BEMOA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <a class="brand dashboard-brand" href="index.html">
+            <span class="brand-mark">B</span>
+            <span>BEMOA<small>Association Portal</small></span>
+        </a>
+
+        <p class="sidebar-label">MAIN MENU</p>
+        <nav class="dashboard-nav">
+            <a class="dashboard-link active" href="dashboard.html">Overview</a>
+            <a class="dashboard-link" href="members.html">Members</a>
+            <a class="dashboard-link" href="vehicles.html">Vehicles</a>
+            <a class="dashboard-link" href="riders.html">Riders & assignments</a>
+            <a class="dashboard-link" href="parks.html">Parks & branches</a>
+            <a class="dashboard-link" href="verify.html">Verify a vehicle</a>
+            <a class="dashboard-link" href="reports.html">Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a class="dashboard-link" href="staff-login.html">Sign out</a>
+            <p>Frontend prototype</p>
+        </div>
+    </aside>
+
+    <div class="dashboard-main">
+        <header class="dashboard-topbar">
+            <button class="dashboard-menu-toggle" id="dashboardMenuToggle"
+                    aria-label="Toggle dashboard menu" aria-expanded="false"
+                    onclick="toggleDashboardMenu()">
+                ☰
+            </button>
+
+            <div>
+                <p class="topbar-label">BEMOA MANAGEMENT</p>
+                <h1>Dashboard overview</h1>
+            </div>
+
+            <div class="staff-profile">
+                <span class="profile-avatar">SA</span>
+                <span>
+                    <strong>System Admin</strong>
+                    <small>Administrator</small>
+                </span>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <section class="dashboard-welcome">
+                <div>
+                    <p class="eyebrow">WELCOME TO BEMOA</p>
+                    <h2>Manage transport records in one place.</h2>
+                    <p>Use the menu to manage registered vehicles, members and rider assignments.</p>
+                </div>
+                <a class="button button-primary" href="vehicles.html">View vehicles</a>
+            </section>
+
+            <section class="dashboard-stat-grid" aria-label="System summary">
+                <article class="dashboard-stat">
+                    <span class="stat-label">Registered vehicles</span>
+                    <strong>—</strong>
+                    <small>Live records not connected</small>
+                </article>
+
+                <article class="dashboard-stat">
+                    <span class="stat-label">Registered members</span>
+                    <strong>—</strong>
+                    <small>Live records not connected</small>
+                </article>
+
+                <article class="dashboard-stat">
+                    <span class="stat-label">Active rider assignments</span>
+                    <strong>—</strong>
+                    <small>Live records not connected</small>
+                </article>
+
+                <article class="dashboard-stat">
+                    <span class="stat-label">Verification checks</span>
+                    <strong>—</strong>
+                    <small>Live records not connected</small>
+                </article>
+            </section>
+
+            <section class="dashboard-lower-grid">
+                <article class="dashboard-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">QUICK ACCESS</p>
+                            <h2>Common tasks</h2>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <a href="vehicles.html">Register a vehicle <span>→</span></a>
+                        <a href="members.html">Add a member <span>→</span></a>
+                        <a href="riders.html">Assign a rider <span>→</span></a>
+                        <a href="verify.html">Verify a vehicle <span>→</span></a>
+                    </div>
+                </article>
+
+                <article class="dashboard-panel">
+                    <p class="eyebrow">SYSTEM STATUS</p>
+                    <h2>Prototype mode</h2>
+                    <p class="status-description">
+                        This dashboard currently displays sample layout only.
+                        No real association records are being loaded or changed.
+                    </p>
+                    <span class="prototype-status">Backend connection pending</span>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script src="./script.js" defer></script>
+    <!-- <script src="dashboard-menu.js" defer></script> -->
+</body>
+</html>

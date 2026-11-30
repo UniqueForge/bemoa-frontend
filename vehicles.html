@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicles | BEMOA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <a href="dashboard.html" class="sidebar-brand">BEMOA</a>
+            <p class="sidebar-label">ASSOCIATION PORTAL</p>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Overview</a>
+                <a href="members.html">Members</a>
+                <a href="vehicles.html" class="active">Vehicles</a>
+                <a href="riders.html">Riders & Assignments</a>
+                <a href="parks.html">Parks & Branches</a>
+                <a href="verify.html">Verify a Vehicle</a>
+                <a href="reports.html">Reports</a>
+            </nav>
+
+            <a href="staff-login.html" class="sidebar-signout">Sign out</a>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <button id="dashboardMenuToggle" class="dashboard-menu-toggle"
+                        aria-label="Open menu" aria-expanded="false">☰</button>
+                <div>
+                    <p class="topbar-eyebrow">ASSOCIATION PORTAL</p>
+                    <h1>Vehicles</h1>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+                <div class="page-intro">
+                    <h2>Vehicle registration</h2>
+                    <p>Record vehicles submitted for association registration. This prototype does not save records to the database.</p>
+                </div>
+
+                <div class="vehicle-page-grid">
+                    <section class="dashboard-card vehicle-form-card">
+                        <h2>Register a vehicle</h2>
+
+                        <form id="vehicleForm">
+                            <label for="vehicleOwner">Owner's name</label>
+                            <input type="text" id="vehicleOwner" required>
+
+                            <label for="vehiclePhone">Owner's phone number</label>
+                            <input type="tel" id="vehiclePhone" required>
+
+                            <label for="vehiclePlate">Plate number</label>
+                            <input type="text" id="vehiclePlate" placeholder="e.g. ABC-123-XY" required>
+
+                            <label for="vehicleMake">Make / model</label>
+                            <input type="text" id="vehicleMake" placeholder="e.g. Honda Ace" required>
+
+                            <label for="vehicleColor">Colour</label>
+                            <input type="text" id="vehicleColor" required>
+
+                            <label for="vehicleType">Vehicle type</label>
+                            <select id="vehicleType" required>
+                                <option value="">Select vehicle type</option>
+                                <option value="Motorcycle">Motorcycle</option>
+                                <option value="Tricycle">Tricycle</option>
+                                <option value="Car">Car</option>
+                                <option value="Bus">Bus</option>
+                                <option value="Other">Other</option>
+                            </select>
+
+                            <label for="vehiclePark">Park / branch</label>
+                            <input type="text" id="vehiclePark" placeholder="Enter park or branch">
+
+                            <button type="submit" class="primary-button">Add vehicle record</button>
+                            <p id="vehicleFormMessage" class="form-message" aria-live="polite"></p>
+                        </form>
+                    </section>
+
+                    <section class="dashboard-card vehicle-records-card">
+                        <div class="section-heading">
+                            <div>
+                                <h2>Vehicle records</h2>
+                                <p><span id="vehicleCount">2</span> sample records</p>
+                            </div>
+                            <input type="search" id="vehicleSearch" placeholder="Search vehicles...">
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Plate number</th>
+                                        <th>Owner</th>
+                                        <th>Vehicle</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vehicleTableBody">
+                                    <tr>
+                                        <td>ABC-123-XY</td>
+                                        <td>Sample Owner One</td>
+                                        <td>Honda Ace</td>
+                                        <td>Motorcycle</td>
+                                        <td><span class="status-badge">Sample</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>XYZ-456-AB</td>
+                                        <td>Sample Owner Two</td>
+                                        <td>TVS</td>
+                                        <td>Motorcycle</td>
+                                        <td><span class="status-badge">Sample</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="prototype-note">These are demonstration records only. A real registration must be saved and reviewed through the connected BEMOA system.</p>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

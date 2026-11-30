@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | BEMOA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <a href="dashboard.html" class="sidebar-brand">BEMOA</a>
+            <p class="sidebar-label">ASSOCIATION PORTAL</p>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Overview</a>
+                <a href="members.html">Members</a>
+                <a href="vehicles.html">Vehicles</a>
+                <a href="riders.html">Riders & Assignments</a>
+                <a href="parks.html">Parks & Branches</a>
+                <a href="verify.html">Verify a Vehicle</a>
+                <a href="reports.html" class="active">Reports</a>
+            </nav>
+
+            <a href="staff-login.html" class="sidebar-signout">Sign out</a>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <button id="dashboardMenuToggle" class="dashboard-menu-toggle"
+                        aria-label="Open menu" aria-expanded="false">☰</button>
+                <div>
+                    <p class="topbar-eyebrow">ASSOCIATION PORTAL</p>
+                    <h1>Reports</h1>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+                <div class="page-intro">
+                    <h2>Association reports</h2>
+                    <p>Choose a report type and date range. Report results will be available when the frontend is connected to the BEMOA database.</p>
+                </div>
+
+                <section class="dashboard-card report-filter-card">
+                    <h2>Prepare a report</h2>
+
+                    <form id="reportForm" class="report-form">
+                        <div>
+                            <label for="reportType">Report type</label>
+                            <select id="reportType" required>
+                                <option value="">Choose a report</option>
+                                <option value="Members">Members</option>
+                                <option value="Vehicles">Vehicles</option>
+                                <option value="Rider assignments">Rider assignments</option>
+                                <option value="Parks and branches">Parks and branches</option>
+                                <option value="Vehicle verifications">Vehicle verifications</option>
+                                <option value="Incident reports">Incident reports</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="reportStartDate">Start date</label>
+                            <input type="date" id="reportStartDate" required>
+                        </div>
+
+                        <div>
+                            <label for="reportEndDate">End date</label>
+                            <input type="date" id="reportEndDate" required>
+                        </div>
+
+                        <button type="submit" class="primary-button">Prepare report</button>
+                    </form>
+
+                    <p id="reportMessage" class="form-message" aria-live="polite"></p>
+                </section>
+
+                <section class="dashboard-card report-preview-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Report preview</h2>
+                            <p id="reportPreviewDescription">No report has been prepared.</p>
+                        </div>
+                    </div>
+
+                    <div class="report-preview-placeholder">
+                        <p id="reportPreviewMessage">
+                            Once connected to the database, this area can display report results and export options.
+                        </p>
+                    </div>
+                    <p class="prototype-note">
+                        This page is a frontend prototype. It does not retrieve records, calculate totals, or generate downloadable reports yet.
+                    </p>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
